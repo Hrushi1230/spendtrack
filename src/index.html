@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+</head>
+<body class="bg-linear-to-r from-indigo-400 via-purple-400 to-pink-400 min-h-screen">
+    <nav class="flex justify-between items-center rounded-2xl shadow-lg bg-slate-900 p-5">
+        <div >
+            <h1 class="text-3xl text-white font-bold pl-3">SpendTrack</h1>
+        </div>
+        <div class="mr-10">
+          <h1 id="total" class="text-2xl text-sky-400 font-bold rounded-lg border p-2">Total : 00</h1>
+        </div>
+    </nav>
+    <section  class="flex justify-center items-center mt-6">
+        <button id="add-btn" class="font-sans font-medium text-2xl border-none rounded-4xl px-3 py-1.5  bg-emerald-400 text-slate-950 cursor-pointer hover:bg-emerald-300"><h1>Add Expense</h1></button>
+    </section>
+    <div id="popupForm" class="popup-overlay">
+    <div class="popup-content">
+        <span class="close-btn" onclick="closePopup()">&times;</span>
+        <h2>Expense Form</h2>
+        <form id="expense-form" onsubmit="return validateForm()">
+            <input type="text" id="expense-name" placeholder="Name" required>
+            <input type="text" id="expense-amount" placeholder="Amount" required>
+            <select id="expense-category">
+                <option value="All">All</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+    <div class="w-5/6 border rounded-b-sm my-5 ml-24">
+
+    </div>
+    <div>
+        <input 
+        type="text" 
+        name="" 
+        id="searchInput"
+        class="w-30 border rounded-3xl font-semibold text-2xl p-2 m-3 border-solid"
+        >
+        <button class="filter-btn" data-category="All">All</button>
+        <button class="filter-btn" data-category="Food">Food</button>
+        <button class="filter-btn" data-category="Transport">Transport</button>
+        <button class="filter-btn" data-category="Shopping">Shopping</button>
+        <button class="filter-btn" data-category="Other">Other</button>
+        
+    </div>
+
+    <section id="expense-list" class="grid grid-cols-5 gap-4 p-4 m-6 ">
+        
+    </section>
+  <script src="app.js"></script>
+</body>
+</html>
